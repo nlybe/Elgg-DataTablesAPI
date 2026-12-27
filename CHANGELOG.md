@@ -1,5 +1,13 @@
 # Change Log
 
+## 6.15 (Dec 2026)
+
+- Upgraded for Elgg 6.x compatibility
+- Replaced RequireJS (AMD) modules with ES modules
+- Upgraded to DataTables 2.x and Buttons 3.x, installed by composer instead of loaded from CDNs (JSZip and pdfmake still come from a CDN)
+- Removed the Flash export button library
+- Fixed fatal error when a row has a different number of columns than the headers
+
 ## 5.14 (June 2023)
 
 - Upgraded for Elgg 5.x compatibility

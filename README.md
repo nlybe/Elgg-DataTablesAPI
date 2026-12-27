@@ -1,7 +1,7 @@
 DataTables API for Elgg
 =======================
 
-![Elgg 5.0](https://img.shields.io/badge/Elgg-5.0-orange.svg?style=flat-square)
+![Elgg 6.0](https://img.shields.io/badge/Elgg-6.0-orange.svg?style=flat-square)
 
 [DataTables](https://datatables.net/) integration on Elgg. This plugin offers an API which can be used from other plugins on Elgg platforms in order to populate information in data tables.
 
@@ -23,6 +23,8 @@ Use composer to install this plugin. On site root folder, run the command:
 ```php
 composer require nlybe/datatables_api
 ```
+
+The DataTables libraries are installed from [asset-packagist](https://asset-packagist.org/), which the Elgg project `composer.json` already includes as a repository.
 
 ## How to Use
 

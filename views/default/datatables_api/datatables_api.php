@@ -4,10 +4,19 @@
  * @package datatables_api
  */
 
-elgg_require_js("datatables_api/datatables_api");
+use DatatablesApi\DatatablesApiOptions;
+
+elgg_import_esm('datatables_api/datatables_api');
 elgg_require_css('datatables.css');
+$buttons = DatatablesApiOptions::areButtonsEnabled();
+if ($buttons) {
+    elgg_require_css('datatables.net-buttons-dt');
+}
 
 $col_sync_err = false;
+$dt_header = '';
+$dt_footer = '';
+$dt_body = '';
 
 // build table header 
 $dt_titles = elgg_extract('dt_titles', $vars, '');
@@ -43,11 +52,11 @@ foreach ($dt_data as $row) {
 }
 
 if ($col_sync_err) {
-    register_error(elgg_echo('admin:lectures:stats:table:col_error'));
+    elgg_register_error_message(elgg_echo('admin:datatables_api:column_mismatch'));
 }
 ?>
 
-<table id="dt_layout" class="display" cellspacing="0" width="100%">
+<table id="dt_layout" class="display" cellspacing="0" width="100%"<?php echo $buttons ? ' data-buttons="1"' : ''; ?>>
     <thead>
         <tr>
             <?php echo $dt_header; ?>

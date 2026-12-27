@@ -4,8 +4,14 @@
  * @package datatables_api
  */
 
-elgg_require_js("datatables_api/dtapi_ajax");
+use DatatablesApi\DatatablesApiOptions;
+
+elgg_import_esm('datatables_api/dtapi_ajax');
 elgg_require_css('datatables.css');
+$buttons = DatatablesApiOptions::areButtonsEnabled();
+if ($buttons) {
+    elgg_require_css('datatables.net-buttons-dt');
+}
 
 $action = elgg_extract('action', $vars, '');
 $headers = elgg_extract('headers', $vars, '');
@@ -24,6 +30,8 @@ if (!$headers) {
 
 // build table header 
 $dt_titles = [];
+$dt_header = '';
+$dt_footer = '';
 foreach ($headers as $e) {
     array_push($dt_titles, $e['name']);
     $dt_header .= elgg_format_element('th', [], $e['label']); 
@@ -45,6 +53,7 @@ echo elgg_format_element('div', [
         'data-ajaxsource' => elgg_normalize_url($action),
         'data-titles' => implode(",",$dt_titles),
         'data-limit' => $limit,
+        'data-buttons' => $buttons ? '1' : null,
     ], '&nbsp;');
 
 ?>

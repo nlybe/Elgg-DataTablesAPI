@@ -3,18 +3,6 @@
  * @package datatables_api
  */
 
-table.dataTable thead .sorting {
-    background-image: url("datatables_api/images/sort_both.png")!important;
-}
-
-table.dataTable thead .sorting_asc {
-    background-image: url("datatables_api/images/sort_asc.png")!important;
-}
-
-table.dataTable thead .sorting_desc {
-    background-image: url("datatables_api/images/sort_desc.png")!important;
-}
-
 /* settings */
 .input_box {
     width:100%; 
