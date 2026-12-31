@@ -11,7 +11,7 @@ $assets = __DIR__ . '/../../vendor/npm-asset';
 return [
 	'plugin' => [
 		'name' => 'DataTables API',
-		'version' => '6.15',
+		'version' => '7.16',
 		'dependencies' => [],
 	],
 	'bootstrap' => Bootstrap::class,
